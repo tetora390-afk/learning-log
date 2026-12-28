@@ -1,0 +1,15 @@
+計算フィールド一覧
+空室率
+ROUND(100 * SUM(CASE [Is Hold] WHEN TRUE THEN [Now Cont 0Or1] ELSE 0 END) / (COUNT([空室表.csv]) - SUM(CASE [Is Hold] WHEN TRUE THEN 1 ELSE 0 END)), 2)
+
+滞納率
+ROUND(100 * SUM([滞納額]) / SUM([Billed Amount]), 2)
+
+反響率前年同月比
+ROUND(100 * (COUNT([反響表.csv]) / LOOKUP(COUNT([反響表.csv]), -12) - 1), 2)
+
+成約率前年同月比
+ROUND(100 * (COUNT([成約表.csv]) / LOOKUP(COUNT([成約表.csv]), -12) - 1), 2)
+
+滞納率前後差
+[滞納率] - LOOKUP([滞納率], -12)
